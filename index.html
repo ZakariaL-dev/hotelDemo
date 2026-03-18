@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurum & Sage | Luxury Boutique Hotel</title>
+    <meta name="description" content="Experience luxury and tranquility at Aurum & Sage. Book your stay in our boutique hotel today.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1e3a28', // Deep Green
+                            light: '#f4f1ea', // Cream
+                            gold: '#c5a059', // Gold
+                            gray: '#4a5568'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://image.qwenlm.ai/public_source/6377eb53-9d35-4dfe-8637-ead26111c7aa/102c1f752-67b8-4e95-b6a1-7f79ed13a7b3.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            background-color: #f4f1ea;
+            color: #1e3a28;
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .btn-primary {
+            background-color: #1e3a28;
+            color: white;
+            padding: 12px 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 1px solid #1e3a28;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #1e3a28;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            padding: 12px 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: #1e3a28;
+        }
+
+        /* Navbar Scroll State */
+        .nav-scrolled {
+            background-color: rgba(30, 58, 40, 0.95);
+            backdrop-filter: blur(10px);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Room Card Hover */
+        .room-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 text-white">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-serif font-bold tracking-widest uppercase">Aurum & Sage</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="hover:text-brand-gold transition-colors text-sm uppercase tracking-wider">About</a>
+                <a href="#rooms" class="hover:text-brand-gold transition-colors text-sm uppercase tracking-wider">Rooms</a>
+                <a href="#reservation" class="hover:text-brand-gold transition-colors text-sm uppercase tracking-wider">Reservations</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors text-sm uppercase tracking-wider">Contact</a>
+                <a href="#reservation" class="bg-brand-gold text-brand-dark px-6 py-2 text-sm font-bold uppercase tracking-wider hover:bg-white transition-colors">Book Now</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-dark z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center space-y-8 md:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#about" class="text-2xl font-serif hover:text-brand-gold mobile-link">About</a>
+            <a href="#rooms" class="text-2xl font-serif hover:text-brand-gold mobile-link">Rooms</a>
+            <a href="#reservation" class="text-2xl font-serif hover:text-brand-gold mobile-link">Reservations</a>
+            <a href="#contact" class="text-2xl font-serif hover:text-brand-gold mobile-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        
+        <div class="relative z-10 text-center text-white px-4 fade-in-section">
+            <p class="text-sm md:text-base uppercase tracking-[0.3em] mb-4 text-brand-gold">Welcome to Paradise</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-6 leading-tight">Aurum & Sage</h1>
+            <p class="text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto opacity-90">Experience the perfect blend of modern luxury and timeless elegance in the heart of nature.</p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#reservation" class="btn-primary">Book a Room</a>
+                <a href="#rooms" class="btn-secondary">View Rooms</a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center fade-in-section">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mb-6">A Sanctuary of Serenity</h2>
+                    <div class="w-20 h-1 bg-brand-gold mb-8"></div>
+                    <p class="text-brand-gray leading-relaxed mb-6">
+                        Nestled amidst rolling hills and lush gardens, Aurum & Sage offers an escape from the ordinary. Our boutique hotel is designed for those who seek tranquility without compromising on luxury.
+                    </p>
+                    <p class="text-brand-gray leading-relaxed mb-8">
+                        Whether you are here for a romantic getaway, a business retreat, or a family vacation, our dedicated staff ensures every moment is memorable.
+                    </p>
+                    
+                    <!-- Amenities Grid -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="wifi" class="text-brand-gold w-6 h-6"></i>
+                            <span class="font-medium text-brand-dark">High-Speed WiFi</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="coffee" class="text-brand-gold w-6 h-6"></i>
+                            <span class="font-medium text-brand-dark">Gourmet Breakfast</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="car" class="text-brand-gold w-6 h-6"></i>
+                            <span class="font-medium text-brand-dark">Valet Parking</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="waves" class="text-brand-gold w-6 h-6"></i>
+                            <span class="font-medium text-brand-dark">Infinity Pool</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="dumbbell" class="text-brand-gold w-6 h-6"></i>
+                            <span class="font-medium text-brand-dark">Fitness Center</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="utensils" class="text-brand-gold w-6 h-6"></i>
+                            <span class="font-medium text-brand-dark">Fine Dining</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://image.qwenlm.ai/public_source/6377eb53-9d35-4dfe-8637-ead26111c7aa/1ce86fb95-a59c-4e35-b321-c248d88bc0f1.png" alt="Hotel Lobby" class="rounded-lg shadow-lg w-full h-64 object-cover transform translate-y-8">
+                    <img src="https://image.qwenlm.ai/public_source/6377eb53-9d35-4dfe-8637-ead26111c7aa/102c1f752-67b8-4e95-b6a1-7f79ed13a7b3.png" alt="Hotel Exterior" class="rounded-lg shadow-lg w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in-section">
+                <span class="text-brand-gold uppercase tracking-widest text-sm font-bold">Accommodations</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark mt-3">Our Rooms & Suites</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <div class="room-card bg-brand-light rounded-lg overflow-hidden shadow-sm fade-in-section">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/6377eb53-9d35-4dfe-8637-ead26111c7aa/19067f08f-3a34-467b-bc9b-d032f84c17dc.png" alt="Standard Room" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark mb-2">Standard Room</h3>
+                        <p class="text-brand-gold font-bold text-lg mb-4">$150 <span class="text-sm text-brand-gray font-normal">/ night</span></p>
+                        <ul class="text-brand-gray text-sm space-y-2 mb-6">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> King Size Bed</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> Garden View</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> Free WiFi</li>
+                        </ul>
+                        <a href="#reservation" onclick="selectRoom('standard')" class="block w-full text-center border border-brand-dark text-brand-dark py-3 uppercase text-sm font-bold tracking-wider hover:bg-brand-dark hover:text-white transition-colors">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="room-card bg-brand-light rounded-lg overflow-hidden shadow-sm fade-in-section">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/6377eb53-9d35-4dfe-8637-ead26111c7aa/10526386a-859d-4f93-b51d-9929a3c548a0.png" alt="Deluxe Room" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark mb-2">Deluxe Room</h3>
+                        <p class="text-brand-gold font-bold text-lg mb-4">$250 <span class="text-sm text-brand-gray font-normal">/ night</span></p>
+                        <ul class="text-brand-gray text-sm space-y-2 mb-6">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> King Size Bed</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> Balcony</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> Breakfast Included</li>
+                        </ul>
+                        <a href="#reservation" onclick="selectRoom('deluxe')" class="block w-full text-center border border-brand-dark text-brand-dark py-3 uppercase text-sm font-bold tracking-wider hover:bg-brand-dark hover:text-white transition-colors">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="room-card bg-brand-light rounded-lg overflow-hidden shadow-sm fade-in-section">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/6377eb53-9d35-4dfe-8637-ead26111c7aa/1587592b2-3834-4843-9e0b-fd97e6d33a0e.png" alt="Ocean Suite" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark mb-2">Ocean Suite</h3>
+                        <p class="text-brand-gold font-bold text-lg mb-4">$400 <span class="text-sm text-brand-gray font-normal">/ night</span></p>
+                        <ul class="text-brand-gray text-sm space-y-2 mb-6">
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> Panoramic View</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> Private Jacuzzi</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-brand-gold"></i> Butler Service</li>
+                        </ul>
+                        <a href="#reservation" onclick="selectRoom('suite')" class="block w-full text-center border border-brand-dark text-brand-dark py-3 uppercase text-sm font-bold tracking-wider hover:bg-brand-dark hover:text-white transition-colors">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-20 md:py-32 bg-brand-dark text-white relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto bg-white text-brand-dark rounded-lg shadow-2xl overflow-hidden fade-in-section">
+                <div class="grid md:grid-cols-2">
+                    <div class="p-10 md:p-12">
+                        <h2 class="text-3xl font-serif font-bold mb-2">Reserve Your Stay</h2>
+                        <p class="text-brand-gray mb-8 text-sm">Fill in the details below to check availability and get an instant price estimate.</p>
+                        
+                        <form id="booking-form" class="space-y-6">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase font-bold text-brand-gray mb-2">Check In</label>
+                                    <input type="date" id="checkin" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-dark bg-transparent" required onchange="calculatePrice()">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase font-bold text-brand-gray mb-2">Check Out</label>
+                                    <input type="date" id="checkout" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-dark bg-transparent" required onchange="calculatePrice()">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase font-bold text-brand-gray mb-2">Guests</label>
+                                <select id="guests" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-dark bg-transparent">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase font-bold text-brand-gray mb-2">Room Type</label>
+                                <select id="room-type" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-dark bg-transparent" onchange="calculatePrice()">
+                                    <option value="standard">Standard Room ($150)</option>
+                                    <option value="deluxe">Deluxe Room ($250)</option>
+                                    <option value="suite">Ocean Suite ($400)</option>
+                                </select>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <div class="flex justify-between items-center mb-6">
+                                    <span class="text-sm font-bold text-brand-gray">Estimated Total:</span>
+                                    <span id="total-price" class="text-2xl font-serif font-bold text-brand-dark">$0</span>
+                                </div>
+                                <button type="submit" class="w-full bg-brand-dark text-white py-4 uppercase font-bold tracking-widest hover:bg-brand-gold hover:text-brand-dark transition-colors">Confirm Reservation</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="hidden md:block bg-gray-100 relative">
+                        <img src="https://image.qwenlm.ai/public_source/6377eb53-9d35-4dfe-8637-ead26111c7aa/1ce86fb95-a59c-4e35-b321-c248d88bc0f1.png" alt="Reservation" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-brand-dark bg-opacity-20"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 fade-in-section">
+                <div>
+                    <h2 class="text-4xl font-serif font-bold text-brand-dark mb-6">Get in Touch</h2>
+                    <p class="text-brand-gray mb-8">Have questions about your stay? Reach out to our concierge team.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-white p-3 rounded-full shadow-sm">
+                                <i data-lucide="map-pin" class="text-brand-gold w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Address</h4>
+                                <p class="text-brand-gray">123 Serenity Lane, Coastal Hills, CA 90210</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-white p-3 rounded-full shadow-sm">
+                                <i data-lucide="phone" class="text-brand-gold w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Phone</h4>
+                                <p class="text-brand-gray">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-white p-3 rounded-full shadow-sm">
+                                <i data-lucide="mail" class="text-brand-gold w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Email</h4>
+                                <p class="text-brand-gray">reservations@aurumandsage.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="mt-8 w-full h-64 bg-gray-300 rounded-lg overflow-hidden relative">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9537353153169!3d-37.817323442021134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d4c2b349649%3A0xb6899234e561db11!2sEnvato!5e0!3m2!1sen!2sus!4v1620242202020!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 md:p-12 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-serif font-bold text-brand-dark mb-6">Send a Message</h3>
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-brand-gray mb-2">Name</label>
+                            <input type="text" class="w-full bg-brand-light border-none rounded px-4 py-3 focus:ring-2 focus:ring-brand-gold outline-none" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-brand-gray mb-2">Email</label>
+                            <input type="email" class="w-full bg-brand-light border-none rounded px-4 py-3 focus:ring-2 focus:ring-brand-gold outline-none" placeholder="Your Email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-brand-gray mb-2">Message</label>
+                            <textarea rows="4" class="w-full bg-brand-light border-none rounded px-4 py-3 focus:ring-2 focus:ring-brand-gold outline-none" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="button" class="bg-brand-dark text-white px-8 py-3 rounded uppercase font-bold text-sm tracking-wider hover:bg-brand-gold hover:text-brand-dark transition-colors w-full md:w-auto">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12 border-b border-gray-700 pb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-3xl font-serif font-bold mb-4">Aurum & Sage</h3>
+                    <p class="text-gray-400 max-w-sm mb-6">A luxury boutique hotel dedicated to providing an unforgettable experience of comfort, elegance, and serenity.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-sm mb-6 text-brand-gold">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#rooms" class="hover:text-white transition-colors">Rooms & Suites</a></li>
+                        <li><a href="#reservation" class="hover:text-white transition-colors">Reservations</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-sm mb-6 text-brand-gold">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe for exclusive offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email" class="bg-gray-800 text-white px-4 py-2 w-full focus:outline-none rounded-l">
+                        <button class="bg-brand-gold text-brand-dark px-4 py-2 font-bold rounded-r hover:bg-white transition-colors">Go</button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm">
+                &copy; 2023 Aurum & Sage Hotel. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-float">
+        <i data-lucide="message-circle" class="w-8 h-8 fill-current"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-6');
+                navbar.classList.add('py-4');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Room Selection Helper
+        function selectRoom(type) {
+            const select = document.getElementById('room-type');
+            select.value = type;
+            calculatePrice();
+        }
+
+        // Price Calculation Logic
+        function calculatePrice() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const roomType = document.getElementById('room-type').value;
+            const totalDisplay = document.getElementById('total-price');
+
+            if (!checkin || !checkout) {
+                totalDisplay.textContent = "$0";
+                return;
+            }
+
+            const date1 = new Date(checkin);
+            const date2 = new Date(checkout);
+            const diffTime = Math.abs(date2 - date1);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+
+            if (diffDays <= 0) {
+                totalDisplay.textContent = "Invalid Dates";
+                return;
+            }
+
+            let pricePerNight = 0;
+            if (roomType === 'standard') pricePerNight = 150;
+            if (roomType === 'deluxe') pricePerNight = 250;
+            if (roomType === 'suite') pricePerNight = 400;
+
+            const total = diffDays * pricePerNight;
+            totalDisplay.textContent = `$${total}`;
+        }
+
+        // Set minimum date for check-in to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').setAttribute('min', today);
+        document.getElementById('checkout').setAttribute('min', today);
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Form Submission Prevent Default (Demo)
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Reservation request sent! We will contact you shortly to confirm.');
+        });
+    </script>
+</body>
+</html>
+
